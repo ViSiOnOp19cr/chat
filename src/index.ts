@@ -23,6 +23,8 @@ const sub = new Redis();
 const HEARTBEAT_INTERVAL = 30000;
 const USER_TTL = 60;
 const mongodb = process.env.MONGODB_URL;
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 app.use('/api/v1', userRouter);
 app.use('/api/v1', messageRouter);
